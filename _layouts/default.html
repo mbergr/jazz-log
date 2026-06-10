@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% if page.title and page.url != "/" %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  {% seo %}
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0f1117;
+      --surface:  #1a1d27;
+      --border:   #322c1f;
+      --accent:   #d9a44e;
+      --accent2:  #e8b86a;
+      --text:     #ece6da;
+      --muted:    #a89f8c;
+      --code-bg:  #1a1710;
+      --code-border: #322c1f;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(15,17,23,.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 760px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo { font-weight: 700; font-size: 15px; color: var(--text); display: inline-flex; align-items: center; gap: 8px; }
+    .nav-logo:hover { text-decoration: none; color: var(--accent); }
+    .nav-logo .dot { color: var(--accent); }
+
+    /* ── Main content ── */
+    main {
+      max-width: 760px; margin: 0 auto;
+      padding: 56px 24px 96px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px; text-align: center;
+      color: var(--muted); font-size: 13px;
+    }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); }
+
+    /* ── Syntax highlighting (Rouge) ── */
+    .highlight {
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: 8px;
+      padding: 20px;
+      overflow-x: auto;
+      margin: 24px 0;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .highlight pre { background: transparent; padding: 0; margin: 0; }
+    code.highlighter-rouge {
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #d8cfb8;
+    }
+
+    /* Rouge dark token colors (paleta cálida) */
+    .highlight .c,  .highlight .c1, .highlight .cm { color: #7a6f55; font-style: italic; }
+    .highlight .k,  .highlight .kd, .highlight .kn,
+    .highlight .kp, .highlight .kr, .highlight .kt { color: #e8b86a; font-weight: 500; }
+    .highlight .s,  .highlight .s1, .highlight .s2,
+    .highlight .sb, .highlight .sc, .highlight .sd,
+    .highlight .sh, .highlight .si, .highlight .sx { color: #b6c98a; }
+    .highlight .n,  .highlight .na, .highlight .nb,
+    .highlight .nc, .highlight .nd, .highlight .ni,
+    .highlight .nn, .highlight .no { color: #ece6da; }
+    .highlight .nf, .highlight .fm { color: #d9a44e; }
+    .highlight .m,  .highlight .mi, .highlight .mf,
+    .highlight .mh, .highlight .mo { color: #e89a6a; }
+    .highlight .o,  .highlight .ow { color: #e8b86a; }
+    .highlight .p               { color: #a89f8c; }
+    .highlight .nt              { color: #d9a44e; }
+    .highlight .nv, .highlight .vi { color: #e89a6a; }
+    .highlight .err             { color: #ff6b6b; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="{{ site.baseurl }}/"><span class="dot">♪</span> Jazz Log</a>
+    </div>
+  </nav>
+
+  <main>
+    {{ content }}
+  </main>
+
+  <footer>
+    <div>Mathias Berg · <a href="https://github.com/mbergr">github.com/mbergr</a></div>
+  </footer>
+
+</body>
+</html>

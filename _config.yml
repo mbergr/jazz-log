@@ -1,0 +1,36 @@
+# ─── Site ───────────────────────────────────────────────────────────────────
+title: "Jazz Log — Mathias Berg"
+description: >
+  Bitácora de mi estudio de guitarra jazz: voicings, repertorio,
+  transcripciones y progreso.
+lang: "es"
+url: "https://mbergr.github.io"
+baseurl: "/jazz-log"
+
+# ─── Build ──────────────────────────────────────────────────────────────────
+# Sin remote_theme / theme: Jekyll sirve index.html tal cual (sin front matter
+# de layout, el propio archivo lo declara). Los layouts en _layouts/ solo se
+# aplican a páginas que declaran layout: en su ---
+markdown: kramdown
+highlighter: rouge
+
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+# ─── Permalinks ─────────────────────────────────────────────────────────────
+# El blog ES el sitio entero: los posts cuelgan de la raíz, sin prefijo /blog/.
+permalink: /:year/:month/:title/
+
+# ─── Plugins (todos whitelisted por el gem github-pages) ────────────────────
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# ─── Exclude from build ─────────────────────────────────────────────────────
+exclude:
+  - README.md
+  - "*.sh"
